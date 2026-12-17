@@ -255,6 +255,27 @@ function select(id, play) {
 const fromHash = () => location.hash.slice(1).toLowerCase();
 select(fromHash(), false);
 window.addEventListener("hashchange", () => select(fromHash(), true));
+
+/* Downloads. On plain hosts (GitHub Pages, Railway) the native download attribute
+   handles it. Inside the claude.ai artifact viewer plain links are inert, so route
+   clicks through the declared "downloads" capability instead. */
+(async () => {
+  if (!window.claude || typeof window.claude.use !== "function") return;
+  let saver = null;
+  try { saver = await window.claude.use("downloads"); } catch (_) { return; }
+  if (!saver) return;
+  document.addEventListener("click", async (e) => {
+    const a = e.target.closest("a.dl");
+    if (!a) return;
+    e.preventDefault();
+    const href = a.getAttribute("href");
+    const filename = a.getAttribute("download") || href.split("/").pop();
+    try {
+      const data = await (await fetch(href)).blob();
+      await saver.save({ filename, data });
+    } catch (_) { /* viewer declined or fetch failed; nothing to clean up */ }
+  }, true);
+})();
 </script>
 </body>
 </html>
