@@ -121,6 +121,39 @@ const CAMPAIGNS = [
     ]
   },
   {
+    id: "chinden-glenwood-range-pack",
+    title: "Delivery-range pack: 12 silent map graphics for the edit",
+    blurb: "Elements, not spots: twelve 3–5 second animations of our 12-mile free same-day delivery range, in PSP colors, no audio — drop-ins for the cut of the spot Jim shot at the store. The first card plays all twelve with a title slate before each; 02, 03, 06 and 07 loop cleanly.",
+    spots: [
+      { id: "range-all", title: "All 12 · with title slates", length: "1:07", file: "videos/psp-range-pack-all.mp4", poster: "posters/psp-range-pack-all.jpg",
+        summary: "Every style back to back with a slate before each — the quick way to browse the pack." },
+      { id: "range-01", title: "01 · Classic Grow", length: "4s", file: "videos/psp-range-01-classic-grow.mp4", poster: "posters/psp-range-01-classic-grow.jpg",
+        summary: "The spot's map, modernized: disc grows, dashed ring draws on, pin drops, towns pop." },
+      { id: "range-02", title: "02 · Sonar Ripple", length: "4s", file: "videos/psp-range-02-sonar-ripple.mp4", poster: "posters/psp-range-02-sonar-ripple.jpg",
+        summary: "Sonar pings ripple from the store to the edge; towns glow as they pass. Loops." },
+      { id: "range-03", title: "03 · Radar Sweep", length: "4s", file: "videos/psp-range-03-radar-sweep.mp4", poster: "posters/psp-range-03-radar-sweep.jpg",
+        summary: "Phosphor radar: the beam does one lap and towns blip as it passes. Loops." },
+      { id: "range-04", title: "04 · Route Burst", length: "4.5s", file: "videos/psp-range-04-route-burst.mp4", poster: "posters/psp-range-04-route-burst.jpg",
+        summary: "Yellow routes draw out to each town, the ring lands, the delivery bar pops." },
+      { id: "range-05", title: "05 · Poster Stamp", length: "3.5s", file: "videos/psp-range-05-poster-stamp.mp4", poster: "posters/psp-range-05-poster-stamp.jpg",
+        summary: "Yellow poster: a giant 12 MILES stamps in beside an ink-line map." },
+      { id: "range-06", title: "06 · Night Pulse", length: "4s", file: "videos/psp-range-06-night-pulse.mp4", poster: "posters/psp-range-06-night-pulse.jpg",
+        summary: "Night mode: a purple glow ring pulses over the map. Loops." },
+      { id: "range-07", title: "07 · Orbit Courier", length: "5s", file: "videos/psp-range-07-orbit-courier.mp4", poster: "posters/psp-range-07-orbit-courier.jpg",
+        summary: "A courier dot with a trail makes one full lap while the dashed ring marches. Loops." },
+      { id: "range-08", title: "08 · Push-In", length: "4s", file: "videos/psp-range-08-push-in.mp4", poster: "posters/psp-range-08-push-in.jpg",
+        summary: "Calm push-in: the map settles with soft parallax and the label fades up late." },
+      { id: "range-09", title: "09 · Count-Up", length: "4s", file: "videos/psp-range-09-count-up.mp4", poster: "posters/psp-range-09-count-up.jpg",
+        summary: "A giant number counts 0 to 12 while the ring grows beside it." },
+      { id: "range-10", title: "10 · Light Minimal", length: "4s", file: "videos/psp-range-10-light-minimal.mp4", poster: "posters/psp-range-10-light-minimal.jpg",
+        summary: "Light version: a thin line ring draws on and the radius sweeps. For bright sections." },
+      { id: "range-11", title: "11 · Pie Reveal", length: "3.5s", file: "videos/psp-range-11-pie-reveal.mp4", poster: "posters/psp-range-11-pie-reveal.jpg",
+        summary: "The range disc fills like a pie wipe; towns pop as it covers them." },
+      { id: "range-12", title: "12 · Paw Trail", length: "4.5s", file: "videos/psp-range-12-paw-trail.mp4", poster: "posters/psp-range-12-paw-trail.jpg",
+        summary: "Paw prints walk out from the store toward the edge of the range." }
+    ]
+  },
+  {
     id: "chinden-glenwood-frozen",
     title: "Chinden & Glenwood: premium frozen + free same-day delivery",
     blurb: "Jess, our Store Team Leader, shows the super-premium raw and frozen brands neighbors usually only find at indie pet stores (in store at Chinden & Glenwood, by the fairgrounds), then free same-day delivery on $35+ across Boise, Garden City, Eagle and Meridian for freeze-dried, kibble and everything else. Frozen items aren't delivered.",
@@ -174,7 +207,7 @@ for (const c of CAMPAIGNS) {
     grid
   ]));
 }
-root.append(el("p", { class: "note", text: "These are animatics: the voice is a temporary computer voice and the dashed outlines mark where real footage goes. Final spots will be shot and edited by our production crew." }));
+root.append(el("p", { class: "note", text: "The :30s are animatics: the voice is a temporary computer voice and the dashed outlines mark where real footage goes. Final spots will be shot and edited by our production crew. The delivery-range pack clips are finished silent graphics, ready to drop into the edit." }));
 
 function select(id, play) {
   const s = byId[id] || all[0];
@@ -184,10 +217,16 @@ function select(id, play) {
     player.src = s.file;
   }
   document.getElementById("now-title").textContent = s.title;
-  document.getElementById("now-meta").textContent = s.length + " · " + s.jess;
+  document.getElementById("now-meta").textContent = s.length + (s.jess ? " · " + s.jess : " · silent graphic");
   document.getElementById("now-summary").textContent = s.summary;
   const line = document.getElementById("now-line");
-  line.replaceChildren(el("b", { text: "Jess says" }), document.createTextNode("“" + s.line + "”"));
+  if (s.line) {
+    line.style.display = "";
+    line.replaceChildren(el("b", { text: "Jess says" }), document.createTextNode("“" + s.line + "”"));
+  } else {
+    line.style.display = "none";
+    line.replaceChildren();
+  }
   document.querySelectorAll(".spot").forEach(b => {
     const on = b.dataset.id === s.id;
     b.setAttribute("aria-current", on ? "true" : "false");
